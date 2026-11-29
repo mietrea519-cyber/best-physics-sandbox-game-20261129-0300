@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Atelier — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">⚙️ Gravity Atelier</div>
+  <button id="btn-play" class="tb">▶ Play</button>
+  <button id="btn-step" class="tb">⏭ Step</button>
+  <label class="tb-label">Speed
+    <select id="speed">
+      <option value="0.25">¼×</option>
+      <option value="0.5">½×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+    </select>
+  </label>
+  <label class="tb-label">Gravity
+    <input id="gravity" type="range" min="0" max="2" step="0.1" value="1">
+    <span id="gravity-val">1.00×</span>
+  </label>
+  <button id="btn-gravity" class="tb">⇅ Flip gravity</button>
+  <button id="btn-slow" class="tb">🐢 Slow-mo</button>
+  <select id="preset" class="tb"><option value="">Preset scene…</option></select>
+  <button id="btn-save" class="tb">💾 Save</button>
+  <button id="btn-load" class="tb">📂 Load</button>
+  <button id="btn-clear" class="tb danger">🗑 Clear</button>
+  <button id="btn-help" class="tb">?</button>
+</header>
+<div id="wrap">
+  <aside id="left">
+    <div id="toolbar"></div>
+    <label class="mat-label">Material
+      <select id="material"></select>
+    </label>
+    <label class="mat-label"><input id="grid-toggle" type="checkbox" checked> Grid</label>
+    <div class="hint">Drag to fling · Scroll / R to rotate · Right-click to delete · Space to pause</div>
+  </aside>
+  <main id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="shot-caption"></div>
+    <div id="bottombar">
+      <span id="stat-objects">Objects: 0</span>
+      <span id="stat-fps">FPS: 60</span>
+      <span id="stat-energy">Energy: 0</span>
+      <span id="stat-gravity">Gravity: 980</span>
+    </div>
+  </main>
+  <aside id="missions">
+    <h2>🎯 Missions</h2>
+    <div id="mission-list"></div>
+    <div class="panel-note">Finish a mission to unlock the next. Stars reward few parts and fast finishes.</div>
+  </aside>
+</div>
+<div id="help" class="overlay" style="display:none">
+  <div class="card">
+    <h2>How to play</h2>
+    <p><b>Goal:</b> build structures and machines from parts, then let gravity, collisions and joints do their work.</p>
+    <ul>
+      <li><b>Pick a tool</b> on the left, then click the bench to place a part.</li>
+      <li><b>Grab</b> — drag bodies while the simulation runs and fling them.</li>
+      <li><b>Weld / Rope / Spring</b> — click two bodies to join them.</li>
+      <li><b>Pin</b> — click a body to anchor it to the world.</li>
+      <li><b>Bomb</b> — click to plant a bomb that explodes after a beat.</li>
+      <li><b>Sand</b> — drag to pour grains. <b>Eraser / right-click</b> — delete.</li>
+      <li><b>Space</b> pause · <b>S</b> step · <b>C</b> clear · <b>Ctrl+Z</b> undo spawn · <b>R</b> rotate · <b>G</b> flip gravity.</li>
+    </ul>
+    <p>Materials change weight, grip and bounce: wood is light, metal heavy, rubber bouncy, stone very heavy, ice nearly frictionless.</p>
+    <button id="help-close" class="big">Start building</button>
+  </div>
+</div>
+<div id="result" class="overlay" style="display:none">
+  <div class="card result-card">
+    <div id="result-stars" class="stars">★★★</div>
+    <h2 id="result-title">Mission complete</h2>
+    <p id="result-detail"></p>
+    <button id="result-next" class="big">Next mission →</button>
+    <button id="result-close" class="big ghost">Keep playing</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
